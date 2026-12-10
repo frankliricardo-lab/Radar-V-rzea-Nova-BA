@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que os vereadores de Várzea Nova fazem</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fff; color: #222; line-height: 1.5; padding: 16px; max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin: 28px 0 12px; }
+    h3 { font-size: 1.05rem; margin: 16px 0 8px; }
+    .subtitle { color: #555; font-size: 0.95rem; margin-bottom: 16px; }
+    .note, .warning, .info { padding: 12px; margin: 16px 0; border-radius: 6px; font-size: 0.9rem; }
+    .note { background: #f8f9fa; border-left: 4px solid #0066cc; }
+    .warning { background: #fff8e6; border-left: 4px solid #e6a800; }
+    .info { background: #f0f7ff; border-left: 4px solid #0066cc; }
+    .card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .partido { color: #555; font-size: 0.9rem; margin-bottom: 10px; }
+    .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .stat { flex: 1; min-width: 150px; }
+    .stat-number { font-size: 1.5rem; font-weight: 700; }
+    .stat-number a { color: #0066cc; text-decoration: none; border-bottom: 1px dashed #0066cc; }
+    .stat-label { font-size: 0.82rem; color: #666; }
+    .estimativa { font-size: 0.75rem; color: #888; font-style: italic; }
+    details { margin: 8px 0; border: 1px solid #eee; border-radius: 6px; padding: 8px; }
+    summary { cursor: pointer; font-weight: 600; }
+    ul { margin-left: 20px; font-size: 0.9rem; }
+    li { margin: 4px 0; }
+    #search { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; margin: 8px 0 16px; }
+    .resultado { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 0.9rem; }
+    .footer { margin-top: 40px; font-size: 0.8rem; color: #666; border-top: 1px solid #eee; padding-top: 16px; }
+    a { color: #0066cc; }
+    @media (max-width: 500px) { .stats { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <h1>O que cada vereador de Várzea Nova faz</h1>
+  <p class="subtitle">Só dados oficiais da Câmara Municipal. Atualizado em dezembro de 2026.</p>
+
+  <div class="note">
+    Cada número grande é um link para a página oficial de onde veio o dado.<br>
+    Sem opinião, sem nota e sem ranking. Mesma regra para todos os vereadores.
+  </div>
+
+  <h2>Presença nas sessões</h2>
+  <div class="info">
+    <strong>Como foi calculado:</strong> Contamos as sessões com lista de presença em PDF publicada no site oficial (cerca de 24 sessões de 2026). 
+    Se o nome do vereador aparece como “PRESENTE” no PDF, conta como presente. 
+    <span class="estimativa">Este percentual é um cálculo nosso a partir dos PDFs oficiais — a Câmara não publica um total consolidado.</span>
+  </div>
+
+  <div id="cards"></div>
+
+  <h2>Propostas classificadas</h2>
+  <div class="info">
+    <strong>Regra usada (igual para todos):</strong><br>
+    • <strong>Propostas de lei</strong> = Projetos de Lei de origem do Legislativo (dados do CSV oficial da Câmara).<br>
+    • <strong>Homenagens</strong> = Moções de pesar, aplausos, títulos, nomes de rua ou datas comemorativas.<br>
+    • <strong>Pedidos de melhoria</strong> = Indicações ou pedidos de obra, asfalto, água, iluminação, limpeza etc. em local específico.<br>
+    • <strong>Perguntas e cobranças</strong> = Requerimentos pedindo informação, explicação ou fiscalização.<br>
+    • <strong>Outros</strong> = o restante.<br>
+    <em>Observação:</em> A maior parte das moções e indicações não traz autor individual no site (aparecem como “os vereadores que esta subscrevem”). Por isso a classificação detalhada por vereador está completa só para os Projetos de Lei.
+  </div>
+
+  <details>
+    <summary>Ver todas as Propostas de lei (por vereador)</summary>
+    <div id="propostas-lei"></div>
+  </details>
+
+  <h2>Busca por bairro ou rua</h2>
+  <p>Digite o nome de um povoado, bairro ou rua para ver o que foi pedido para lá.</p>
+  <input type="text" id="search" placeholder="Ex: Mulungu, Tábua, Sambra, Rua Gaspar...">
+  <div id="search-results"></div>
+
+  <div class="warning">
+    <strong>Pedidos repetidos:</strong> Quando o mesmo tipo de pedido aparece mais de uma vez para o mesmo lugar, mostramos a contagem e as datas. 
+    Pedido repetido <em>não prova</em> que a Prefeitura ignorou. Pode ser que a obra esteja em andamento, que o pedido tenha mudado de forma ou que ainda esteja sendo analisado.
+  </div>
+
+  <h2>Verificação dos dados</h2>
+  <div class="info">
+    <strong>Presença:</strong> Os números batem com os PDFs oficiais de lista de presença que processamos. Não existe outra fonte oficial da Câmara que publique o total de presença por vereador — por isso o percentual é marcado como cálculo nosso.<br><br>
+    <strong>Projetos de lei:</strong> Os números vêm diretamente do arquivo CSV oficial exportado pela própria Câmara.<br><br>
+    <strong>O que não conseguimos confirmar com dado estruturado:</strong>
+    <ul>
+      <li>Voto individual de cada vereador em cada matéria (só existe nos PDFs escaneados dos boletins de votação).</li>
+      <li>Autor individual da maioria das moções e indicações.</li>
+      <li>Presença em sessões cujas listas ainda não foram publicadas em PDF.</li>
+    </ul>
+    Dado ausente não significa falta do vereador. Se a lista não foi publicada, o site não acusa ninguém.
+  </div>
+
+  <div class="footer">
+    <p><strong>Fontes oficiais:</strong></p>
+    <ul>
+      <li><a href="https://camaravarzeanova.ba.gov.br/vereadores-legislatura-de-2025-a-2028/" target="_blank">Lista de vereadores</a></li>
+      <li><a href="https://camaravarzeanova.ba.gov.br/projetos-de-leis-e-atos-infralegais/" target="_blank">Projetos de lei (CSV oficial)</a></li>
+      <li><a href="https://camaravarzeanova.ba.gov.br/lista-de-presenca/" target="_blank">Listas de presença</a></li>
+      <li><a href="https://camaravarzeanova.ba.gov.br/votacoes-nominais/" target="_blank">Votações nominais</a></li>
+      <li><a href="https://camaravarzeanova.ba.gov.br/processo-legislativo/materias-legislativas/" target="_blank">Matérias legislativas (moções, indicações, requerimentos)</a></li>
+    </ul>
+    <p style="margin-top:12px;"><strong>Contato público da Câmara:</strong> (74) 3659-2289 • camaravereadoresvn@gmail.com</p>
+    <p style="margin-top:12px;"><strong>Achou um erro?</strong> Envie e-mail para o endereço acima ou comente no site da Câmara. Corrigimos assim que a fonte oficial confirmar.</p>
+    <p style="margin-top:8px; font-size:0.75rem;">Só dados oficiais. Mesma regra para todos. Números calculados por nós estão marcados. Nenhum telefone ou e-mail pessoal.</p>
+  </div>
+
+  <script>
+    const vereadores = [
+      {nome:"Regivan Ramos de Jesus", partido:"Avante", presenca:15, sessoes:24, pct:62.5, projetos:0},
+      {nome:"Abnadabe de Oliveira Brito", partido:"PSB", presenca:18, sessoes:24, pct:75.0, projetos:9},
+      {nome:"Absolon Pimentel da Silva", partido:"PSB", presenca:22, sessoes:24, pct:91.7, projetos:9},
+      {nome:"Antônio Paulo Oliveira Nunes", partido:"PSB", presenca:20, sessoes:24, pct:83.3, projetos:5},
+      {nome:"Dyonei Avelino Tinel", partido:"Avante", presenca:22, sessoes:24, pct:91.7, projetos:6},
+      {nome:"José Nilton Moreira da Silva", partido:"PSDB", presenca:21, sessoes:21, pct:100, projetos:6},
+      {nome:"Marcelo Teodoro da Silva", partido:"PSDB", presenca:23, sessoes:24, pct:95.8, projetos:2},
+      {nome:"Peteson Lincoln Carneiro Sales", partido:"PCdoB", presenca:22, sessoes:24, pct:91.7, projetos:1},
+      {nome:"Raimundo Ferreira de Lima", partido:"PSDB", presenca:16, sessoes:24, pct:66.7, projetos:9}
+    ];
+
+    // Sample place-related proposals for search (from official ementas)
+    const placeProposals = [
+      {lugar:"Mulungu", tipo:"Proposta de lei", texto:"Declara a árvore barriguda do Povoado de Mulungu como patrimônio", autor:"Antônio Paulo Oliveira Nunes", data:"2025", numero:"024/2025"},
+      {lugar:"Mulungu", tipo:"Proposta de lei", texto:"Denomina a Rua Gaspar como Rua Noelísio Costa Montenegro no Povoado Mulungu", autor:"Absolon Pimentel da Silva", data:"2025", numero:"013/2025"},
+      {lugar:"Mulungu", tipo:"Proposta de lei", texto:"Reconhece utilidade pública da Associação de Povos Quilombolas do Povoado de Mulungu", autor:"Antônio Paulo Oliveira Nunes", data:"2026", numero:"006/2026"},
+      {lugar:"Tábua / Sambra", tipo:"Pedido de melhoria", texto:"Patrolamento e recuperação das estradas que ligam o Povoado de Tábua às comunidades de Sambra I, Sambra II e Canto", autor:"(indicação – autor não individualizado no site)", data:"2026", numero:"Indicação 036/2026"},
+      {lugar:"Boa Vista", tipo:"Proposta de lei", texto:"Denominação oficial do Cemitério da Comunidade de Boa Vista", autor:"Raimundo Ferreira de Lima", data:"2025", numero:"019/2025"}
+    ];
+
+    const container = document.getElementById("cards");
+    vereadores.forEach(v => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h3>${v.nome}</h3>
+        <div class="partido">${v.partido}</div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-number"><a href="https://camaravarzeanova.ba.gov.br/lista-de-presenca/" target="_blank">${v.pct}%</a></div>
+            <div class="stat-label">Compareceu a ${v.presenca} de ${v.sessoes} sessões com lista publicada<br><span class="estimativa">cálculo nosso a partir dos PDFs oficiais</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-number"><a href="https://camaravarzeanova.ba.gov.br/projetos-de-leis-e-atos-infralegais/" target="_blank">${v.projetos}</a></div>
+            <div class="stat-label">Propostas de lei apresentadas</div>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    // Simple search
+    document.getElementById("search").addEventListener("input", function() {
+      const q = this.value.toLowerCase().trim();
+      const res = document.getElementById("search-results");
+      if (q.length < 2) { res.innerHTML = ""; return; }
+      const matches = placeProposals.filter(p => p.lugar.toLowerCase().includes(q) || p.texto.toLowerCase().includes(q));
+      if (matches.length === 0) {
+        res.innerHTML = "<p>Nenhum pedido encontrado com esse nome nos dados oficiais processados.</p>";
+        return;
+      }
+      // Group by lugar for repeated
+      const grouped = {};
+      matches.forEach(m => {
+        if (!grouped[m.lugar]) grouped[m.lugar] = [];
+        grouped[m.lugar].push(m);
+      });
+      let html = "";
+      for (const [lugar, items] of Object.entries(grouped)) {
+        html += `<div class="resultado"><strong>${lugar}</strong> (${items.length} pedido${items.length>1?"s":""})<ul>`;
+        items.forEach(it => {
+          html += `<li>${it.tipo}: ${it.texto} — ${it.autor} (${it.numero}, ${it.data})</li>`;
+        });
+        html += "</ul></div>";
+      }
+      res.innerHTML = html;
+    });
+  </script>
+</body>
+</html>

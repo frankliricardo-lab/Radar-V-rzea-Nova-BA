@@ -1,0 +1,45 @@
+name: Atualizar dados da Câmara
+
+on:
+  schedule:
+    # Todo dia às 03:00 da manhã no horário de Brasília (06:00 UTC)
+    - cron: '0 6 * * *'
+  workflow_dispatch:  # Permite rodar manualmente
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install requests pandas pypdf beautifulsoup4
+
+      - name: Coletar e validar dados
+        id: collect
+        run: |
+          python scripts/collect.py
+        continue-on-error: false
+
+      - name: Commit e publicar se os dados forem válidos
+        if: success()
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Radar Várzea Nova Bot"
+          git add data.json index.html
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteração nos dados."
+          else
+            git commit -m "Atualização automática dos dados da Câmara $(date +'%Y-%m-%d')"
+            git push
+          fi

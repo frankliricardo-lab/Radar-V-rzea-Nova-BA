@@ -1,0 +1,298 @@
+[
+  {
+    "nome": "Regivan Ramos de Jesus",
+    "partido": "Avante",
+    "slug": "regivan",
+    "presenca": 15,
+    "sessoes": 24,
+    "pct": 62.5,
+    "projetos": 0,
+    "projetos_list": []
+  },
+  {
+    "nome": "Abnadabe de Oliveira Brito",
+    "partido": "PSB",
+    "slug": "abnadabe",
+    "presenca": 18,
+    "sessoes": 24,
+    "pct": 75.0,
+    "projetos": 9,
+    "projetos_list": [
+      {
+        "numero": "012/2026",
+        "ementa": "Dispõe sobre o controle populacional de cães no Município de Várzea Nova, institui medidas para prevenção de ataques a r...",
+        "situacao": "Aprovado",
+        "data": "12/06/2026"
+      },
+      {
+        "numero": "007/2026",
+        "ementa": "Dispõe sobre o ordenamento do trânsito, estabelece sentido único de circulação e determina normas para padronização e ni...",
+        "situacao": "Em Tramitação",
+        "data": "24/04/2026"
+      },
+      {
+        "numero": "005/2026",
+        "ementa": "Dispõe sobre a criação do Programa “Cidade Limpa 48h”, institui o Mapa da Limpeza Urbana Digital no âmbito do Município ...",
+        "situacao": "Em Tramitação",
+        "data": "17/04/2026"
+      },
+      {
+        "numero": "005",
+        "ementa": "Dispõe sobre a criação do Programa \"Cidade Limpa 48h\", institui o Mapa da Limpeza Urbana Digital no âmbito do Município ...",
+        "situacao": "Aprovado",
+        "data": "17/04/2026"
+      },
+      {
+        "numero": "002/2025",
+        "ementa": "Proíbe a queima e a soltura de fogos de estampidos de efeito sonoro ruidoso no Município de Várzea Nova, e dá outras pro...",
+        "situacao": "Aprovado",
+        "data": "07/03/2026"
+      }
+    ]
+  },
+  {
+    "nome": "Absolon Pimentel da Silva",
+    "partido": "PSB",
+    "slug": "absolon",
+    "presenca": 22,
+    "sessoes": 24,
+    "pct": 91.7,
+    "projetos": 9,
+    "projetos_list": [
+      {
+        "numero": "013/2026",
+        "ementa": "Dispõe sobre a reestruturação administrativa da Câmara Municipal de Várzea Nova e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "07/08/2026"
+      },
+      {
+        "numero": "011/2026",
+        "ementa": "Institui o Programa Escola Verde no âmbito da Rede Municipal de Ensino de Várzea Nova/BA e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "12/06/2026"
+      },
+      {
+        "numero": "010/2026",
+        "ementa": "A CÂMARA MUNICIPAL DE VÁRZEA NOVA, Estado da Bahia, no uso de suas atribuições legais, aprova: Art. 1º - Fica instituída...",
+        "situacao": "Aprovado",
+        "data": "29/05/2026"
+      },
+      {
+        "numero": "021/2025",
+        "ementa": "INSTITUI A POLÍTICA, MUNICIPAL DE ESPORTE, LAZER, SUAS ESPORTE, LAZER, SUAS DERIVAÇÕES E DÁ OUTRAS PROVIDENCIAS",
+        "situacao": "Aprovado",
+        "data": "19/09/2025"
+      },
+      {
+        "numero": "013/2025",
+        "ementa": "EMENTA: DENOMINA A ATUAL RUA GASPAR COMO RUA NOELÍSIO COSTA MONTENEGRO, NO POVOADO MULUNGU, E DÁ OUTRAS PROVIDÊNCIAS.",
+        "situacao": "Aprovado",
+        "data": "08/08/2025"
+      }
+    ]
+  },
+  {
+    "nome": "Antônio Paulo Oliveira Nunes",
+    "partido": "PSB",
+    "slug": "antonio-paulo",
+    "presenca": 20,
+    "sessoes": 24,
+    "pct": 83.3,
+    "projetos": 5,
+    "projetos_list": [
+      {
+        "numero": "013/2026",
+        "ementa": "Dispõe sobre a reestruturação administrativa da Câmara Municipal de Várzea Nova e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "07/08/2026"
+      },
+      {
+        "numero": "006/2026",
+        "ementa": "Dispõe sobre o reconhecimento de utilidade pública municipal da Associação de Povos Quilombolas do Povoado de Mulungu – ...",
+        "situacao": "Em Tramitação",
+        "data": "24/04/2026"
+      },
+      {
+        "numero": "024/2025",
+        "ementa": "Dispõe sobre a declaração da árvore barriguda situada no Povoado de Mulungu como patrimônio histórico-natural do Municíp...",
+        "situacao": "Aprovado",
+        "data": "07/11/2025"
+      },
+      {
+        "numero": "005/2025",
+        "ementa": "Ementa: Dispõe sobre a criação do Fundo Municipal de Amparo ao Trabalhador do Sisal ? FUMATS, a destinação de percentual...",
+        "situacao": "Aprovado",
+        "data": "11/04/2025"
+      },
+      {
+        "numero": "001/2026",
+        "ementa": "DISPÕE SOBRE O REAJUSTE DA REMUNERAÇÃO DOS SERVIDORES PÚBLICOS DO PODER LEGISLATIVO MUNICIPAL, E DÁ OUTRAS PROVIDÊNCIAS",
+        "situacao": "Em Tramitação",
+        "data": "17/02/2025"
+      }
+    ]
+  },
+  {
+    "nome": "Dyonei Avelino Tinel",
+    "partido": "Avante",
+    "slug": "dyonei",
+    "presenca": 22,
+    "sessoes": 24,
+    "pct": 91.7,
+    "projetos": 6,
+    "projetos_list": [
+      {
+        "numero": "025/2025",
+        "ementa": "Dispõe sobre a proibição da queima de lixo, entulhos e outros materiais em quintais, terrenos baldios, áreas públicas e ...",
+        "situacao": "Aprovado",
+        "data": "07/11/2025"
+      },
+      {
+        "numero": "017/2025",
+        "ementa": "Reconhece como Patrimônio Cultural Imaterial do município de Várzea Nova, a Cultura do Sisal, e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "05/09/2025"
+      },
+      {
+        "numero": "014/2025",
+        "ementa": "Denominação Espaço público na sede deste município, e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "08/08/2025"
+      },
+      {
+        "numero": "010/2025",
+        "ementa": "Denominação logradouro público na sede deste município, e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "27/06/2025"
+      },
+      {
+        "numero": "008/2025",
+        "ementa": "Denominação de logradouro público na sede deste município, e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "13/06/2025"
+      }
+    ]
+  },
+  {
+    "nome": "José Nilton Moreira da Silva",
+    "partido": "PSDB",
+    "slug": "jose-nilton",
+    "presenca": 21,
+    "sessoes": 21,
+    "pct": 100.0,
+    "projetos": 6,
+    "projetos_list": [
+      {
+        "numero": "013/2026",
+        "ementa": "Dispõe sobre a reestruturação administrativa da Câmara Municipal de Várzea Nova e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "07/08/2026"
+      },
+      {
+        "numero": "004/2026",
+        "ementa": "Institui o Programa “Autismo na Escola”, no âmbito do Município de Várzea Nova – Bahia, e dá outras providências.",
+        "situacao": "Em Tramitação",
+        "data": "17/04/2026"
+      },
+      {
+        "numero": "004/2026",
+        "ementa": "Institui o Programa ?Autismo na Escola?, no âmbito do Município de Várzea Nova ? Bahia, e dá outras providências",
+        "situacao": "Aprovado",
+        "data": "17/04/2026"
+      },
+      {
+        "numero": "022/2025",
+        "ementa": "Institui, no âmbito do Município de Várzea Nova, a ?Semana Municipal do Legislativo nas Escolas e dá outras providências...",
+        "situacao": "Aprovado",
+        "data": "03/10/2025"
+      },
+      {
+        "numero": "007/2025",
+        "ementa": "DISPÕE SOBRE A DENOMINAÇÃO DO CENTRO DE ABASTECIMENTO MUNICIPAL DE VÁRZEA NOVA BA, E DÁ OUTRAS PROVIDÊNCIAS.",
+        "situacao": "Aprovado",
+        "data": "25/04/2025"
+      }
+    ]
+  },
+  {
+    "nome": "Marcelo Teodoro da Silva",
+    "partido": "PSDB",
+    "slug": "marcelo",
+    "presenca": 23,
+    "sessoes": 24,
+    "pct": 95.8,
+    "projetos": 2,
+    "projetos_list": [
+      {
+        "numero": "013/2026",
+        "ementa": "Dispõe sobre a reestruturação administrativa da Câmara Municipal de Várzea Nova e dá outras providências.",
+        "situacao": "Aprovado",
+        "data": "07/08/2026"
+      },
+      {
+        "numero": "001/2026",
+        "ementa": "DISPÕE SOBRE O REAJUSTE DA REMUNERAÇÃO DOS SERVIDORES PÚBLICOS DO PODER LEGISLATIVO MUNICIPAL, E DÁ OUTRAS PROVIDÊNCIAS",
+        "situacao": "Em Tramitação",
+        "data": "17/02/2025"
+      }
+    ]
+  },
+  {
+    "nome": "Peteson Lincoln Carneiro Sales",
+    "partido": "PCdoB",
+    "slug": "peteson",
+    "presenca": 22,
+    "sessoes": 24,
+    "pct": 91.7,
+    "projetos": 1,
+    "projetos_list": [
+      {
+        "numero": "018/2025",
+        "ementa": "Dispõe sobre a redução do percentual da tarifa de esgotamento sanitário cobrada pela EMBASA ? Empresa Baiana de Águas e ...",
+        "situacao": "Aprovado",
+        "data": "12/09/2025"
+      }
+    ]
+  },
+  {
+    "nome": "Raimundo Ferreira de Lima",
+    "partido": "PSDB",
+    "slug": "raimundo",
+    "presenca": 16,
+    "sessoes": 24,
+    "pct": 66.7,
+    "projetos": 9,
+    "projetos_list": [
+      {
+        "numero": "003/2026",
+        "ementa": "Dispõe sobre a proibição de nomeação, contratação e exercício em cargos públicos de pessoas condenadas por violência con...",
+        "situacao": "Em Tramitação",
+        "data": "17/04/2026"
+      },
+      {
+        "numero": "003/2026",
+        "ementa": "Dispõe sobre a proibição de nomeação, contratação e exercício em cargos públicos de pessoas condenadas por violência con...",
+        "situacao": "Aprovado",
+        "data": "17/04/2026"
+      },
+      {
+        "numero": "002/2025",
+        "ementa": "Proíbe a queima e a soltura de fogos de estampidos de efeito sonoro ruidoso no Município de Várzea Nova, e dá outras pro...",
+        "situacao": "Aprovado",
+        "data": "07/03/2026"
+      },
+      {
+        "numero": "001/2026",
+        "ementa": "Dispõe sobre a regulamentação do pagamento do incentivo financeiro do Componente de Qualidade para as equipes de Saúde d...",
+        "situacao": "Em Tramitação",
+        "data": "06/02/2026"
+      },
+      {
+        "numero": "023/2025",
+        "ementa": "EMENTA: Institui normas de controle, transparência e integridade no recebimento de materiais e bens adquiridos pela Admi...",
+        "situacao": "Aprovado",
+        "data": "17/10/2025"
+      }
+    ]
+  }
+]
