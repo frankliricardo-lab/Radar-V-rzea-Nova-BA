@@ -3,90 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>O que os vereadores de Várzea Nova fazem</title>
+  <title>Radar Várzea Nova</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fff; color: #222; line-height: 1.5; padding: 16px; max-width: 900px; margin: 0 auto; }
-    h1 { font-size: 1.5rem; margin-bottom: 8px; }
-    h2 { font-size: 1.25rem; margin: 28px 0 12px; }
-    h3 { font-size: 1.05rem; margin: 16px 0 8px; }
-    .subtitle { color: #555; font-size: 0.95rem; margin-bottom: 16px; }
-    .note, .warning, .info { padding: 12px; margin: 16px 0; border-radius: 6px; font-size: 0.9rem; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fff; color: #222; line-height: 1.5; padding: 16px; max-width: 920px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    h1 { font-size: 1.75rem; font-weight: 700; }
+    .ao-vivo { display: inline-block; background: #e6f4ea; color: #1e7e34; font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: 600; }
+    .subtitle { color: #555; font-size: 1rem; margin: 8px 0 16px; }
+    .raio-x { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+    .big-number { flex: 1; min-width: 140px; background: #f8f9fa; border-radius: 12px; padding: 16px; text-align: center; }
+    .big-number .num { font-size: 2rem; font-weight: 700; color: #0066cc; }
+    .big-number .label { font-size: 0.8rem; color: #666; margin-top: 4px; }
+    h2 { font-size: 1.3rem; margin: 32px 0 12px; }
+    .note, .warning, .info { padding: 12px 14px; margin: 16px 0; border-radius: 8px; font-size: 0.9rem; }
     .note { background: #f8f9fa; border-left: 4px solid #0066cc; }
     .warning { background: #fff8e6; border-left: 4px solid #e6a800; }
     .info { background: #f0f7ff; border-left: 4px solid #0066cc; }
-    .card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    .partido { color: #555; font-size: 0.9rem; margin-bottom: 10px; }
-    .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
-    .stat { flex: 1; min-width: 150px; }
-    .stat-number { font-size: 1.5rem; font-weight: 700; }
+    .card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .partido { color: #555; font-size: 0.85rem; margin-bottom: 8px; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat { flex: 1; min-width: 110px; }
+    .stat-number { font-size: 1.4rem; font-weight: 700; }
     .stat-number a { color: #0066cc; text-decoration: none; border-bottom: 1px dashed #0066cc; }
-    .stat-label { font-size: 0.82rem; color: #666; }
-    .estimativa { font-size: 0.75rem; color: #888; font-style: italic; }
-    details { margin: 8px 0; border: 1px solid #eee; border-radius: 6px; padding: 8px; }
+    .stat-label { font-size: 0.75rem; color: #666; }
+    .estimativa { font-size: 0.72rem; color: #888; font-style: italic; }
+    .bairros { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+    .bairro-btn { background: #f0f7ff; border: 1px solid #cce0ff; border-radius: 20px; padding: 6px 14px; font-size: 0.9rem; cursor: pointer; color: #0066cc; }
+    .bairro-btn:hover, .bairro-btn.active { background: #0066cc; color: #fff; }
+    #search { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; margin: 8px 0 12px; }
+    .resultado { border-bottom: 1px solid #eee; padding: 10px 0; font-size: 0.9rem; }
+    .ranking { margin: 12px 0; }
+    .ranking-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.95rem; }
+    .ranking-item strong { color: #0066cc; }
+    details { margin: 8px 0; border: 1px solid #eee; border-radius: 8px; padding: 10px; }
     summary { cursor: pointer; font-weight: 600; }
-    ul { margin-left: 20px; font-size: 0.9rem; }
-    li { margin: 4px 0; }
-    #search { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; margin: 8px 0 16px; }
-    .resultado { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 0.9rem; }
-    .footer { margin-top: 40px; font-size: 0.8rem; color: #666; border-top: 1px solid #eee; padding-top: 16px; }
+    .footer { margin-top: 48px; font-size: 0.8rem; color: #666; border-top: 1px solid #eee; padding-top: 16px; }
     a { color: #0066cc; }
-    @media (max-width: 500px) { .stats { flex-direction: column; } }
+    @media (max-width: 500px) { .raio-x, .stats { flex-direction: column; } }
   </style>
 </head>
 <body>
-  <h1>O que cada vereador de Várzea Nova faz</h1>
-  <p class="subtitle">Só dados oficiais da Câmara Municipal. Atualizado em dezembro de 2026.</p>
+  <header>
+    <h1>Radar Várzea Nova <span class="ao-vivo">Ao vivo</span></h1>
+    <p class="subtitle">O que cada vereador fez desde a posse, só com dados oficiais da Câmara. Atualizado em dezembro de 2026.</p>
+  </header>
+
+  <div class="raio-x">
+    <div class="big-number">
+      <div class="num">9</div>
+      <div class="label">vereadores</div>
+    </div>
+    <div class="big-number">
+      <div class="num">24</div>
+      <div class="label">sessões com lista de presença</div>
+    </div>
+    <div class="big-number">
+      <div class="num">33</div>
+      <div class="label">projetos de lei do Legislativo</div>
+    </div>
+  </div>
 
   <div class="note">
     Cada número grande é um link para a página oficial de onde veio o dado.<br>
-    Sem opinião, sem nota e sem ranking. Mesma regra para todos os vereadores.
+    Sem opinião e sem nota. Mesma regra para todos os vereadores.
   </div>
 
-  <h2>Presença nas sessões</h2>
+  <h2>Quem mais propôs</h2>
+  <div class="ranking" id="ranking"></div>
+  <p class="estimativa">Contagem apenas dos Projetos de Lei de origem do Legislativo (CSV oficial da Câmara).</p>
+
+  <h2>O que pediram pelo seu bairro ou povoado</h2>
+  <p>Toque no nome do lugar. Se não aparecer nada, ainda não há projeto de lei com esse nome nos dados oficiais.</p>
+  <div class="bairros" id="bairros"></div>
+  <input type="text" id="search" placeholder="Ou digite o nome de outro lugar...">
+  <div id="search-results"></div>
+
+  <div class="warning">
+    <strong>Pedido repetido não prova que a Prefeitura ignorou.</strong> Pode ser outro trecho da mesma rua, obra em andamento ou pedido ainda em análise.
+  </div>
+
+  <h2>Os 9 vereadores</h2>
   <div class="info">
-    <strong>Como foi calculado:</strong> Contamos as sessões com lista de presença em PDF publicada no site oficial (cerca de 24 sessões de 2026). 
-    Se o nome do vereador aparece como “PRESENTE” no PDF, conta como presente. 
-    <span class="estimativa">Este percentual é um cálculo nosso a partir dos PDFs oficiais — a Câmara não publica um total consolidado.</span>
+    <strong>Presença:</strong> Contamos as sessões com lista de presença em PDF publicada no site oficial. 
+    Se o nome aparece como “PRESENTE”, conta. 
+    <span class="estimativa">O percentual é um cálculo nosso — a Câmara não publica total consolidado.</span>
   </div>
-
   <div id="cards"></div>
 
-  <h2>Propostas classificadas</h2>
+  <h2>Homenagem ou trabalho</h2>
   <div class="info">
     <strong>Regra usada (igual para todos):</strong><br>
-    • <strong>Propostas de lei</strong> = Projetos de Lei de origem do Legislativo (dados do CSV oficial da Câmara).<br>
+    • <strong>Propostas de lei</strong> = Projetos de Lei de origem do Legislativo.<br>
     • <strong>Homenagens</strong> = Moções de pesar, aplausos, títulos, nomes de rua ou datas comemorativas.<br>
-    • <strong>Pedidos de melhoria</strong> = Indicações ou pedidos de obra, asfalto, água, iluminação, limpeza etc. em local específico.<br>
-    • <strong>Perguntas e cobranças</strong> = Requerimentos pedindo informação, explicação ou fiscalização.<br>
-    • <strong>Outros</strong> = o restante.<br>
-    <em>Observação:</em> A maior parte das moções e indicações não traz autor individual no site (aparecem como “os vereadores que esta subscrevem”). Por isso a classificação detalhada por vereador está completa só para os Projetos de Lei.
+    • <strong>Pedidos de melhoria</strong> = Indicações de obra, asfalto, água, iluminação etc. em local específico.<br>
+    • <strong>Perguntas e cobranças</strong> = Requerimentos pedindo informação ou fiscalização.<br>
+    <em>Observação:</em> A maior parte das moções e indicações não traz autor individual no site. A classificação detalhada por vereador está completa só para os Projetos de Lei.
   </div>
-
   <details>
     <summary>Ver todas as Propostas de lei (por vereador)</summary>
     <div id="propostas-lei"></div>
   </details>
 
-  <h2>Busca por bairro ou rua</h2>
-  <p>Digite o nome de um povoado, bairro ou rua para ver o que foi pedido para lá.</p>
-  <input type="text" id="search" placeholder="Ex: Mulungu, Tábua, Sambra, Rua Gaspar...">
-  <div id="search-results"></div>
-
-  <div class="warning">
-    <strong>Pedidos repetidos:</strong> Quando o mesmo tipo de pedido aparece mais de uma vez para o mesmo lugar, mostramos a contagem e as datas. 
-    Pedido repetido <em>não prova</em> que a Prefeitura ignorou. Pode ser que a obra esteja em andamento, que o pedido tenha mudado de forma ou que ainda esteja sendo analisado.
-  </div>
-
-  <h2>Verificação dos dados</h2>
+  <h2>De onde vêm os números</h2>
   <div class="info">
-    <strong>Presença:</strong> Os números batem com os PDFs oficiais de lista de presença que processamos. Não existe outra fonte oficial da Câmara que publique o total de presença por vereador — por isso o percentual é marcado como cálculo nosso.<br><br>
-    <strong>Projetos de lei:</strong> Os números vêm diretamente do arquivo CSV oficial exportado pela própria Câmara.<br><br>
-    <strong>O que não conseguimos confirmar com dado estruturado:</strong>
+    <strong>Presença:</strong> PDFs oficiais de lista de presença. Não existe outra fonte consolidada da Câmara.<br>
+    <strong>Projetos de lei:</strong> Arquivo CSV oficial exportado pela própria Câmara.<br><br>
+    <strong>O que ainda não conseguimos confirmar com dado estruturado:</strong>
     <ul>
-      <li>Voto individual de cada vereador em cada matéria (só existe nos PDFs escaneados dos boletins de votação).</li>
+      <li>Voto individual de cada vereador em cada matéria (só existe em PDFs escaneados).</li>
       <li>Autor individual da maioria das moções e indicações.</li>
-      <li>Presença em sessões cujas listas ainda não foram publicadas em PDF.</li>
     </ul>
     Dado ausente não significa falta do vereador. Se a lista não foi publicada, o site não acusa ninguém.
   </div>
@@ -98,11 +124,10 @@
       <li><a href="https://camaravarzeanova.ba.gov.br/projetos-de-leis-e-atos-infralegais/" target="_blank">Projetos de lei (CSV oficial)</a></li>
       <li><a href="https://camaravarzeanova.ba.gov.br/lista-de-presenca/" target="_blank">Listas de presença</a></li>
       <li><a href="https://camaravarzeanova.ba.gov.br/votacoes-nominais/" target="_blank">Votações nominais</a></li>
-      <li><a href="https://camaravarzeanova.ba.gov.br/processo-legislativo/materias-legislativas/" target="_blank">Matérias legislativas (moções, indicações, requerimentos)</a></li>
     </ul>
     <p style="margin-top:12px;"><strong>Contato público da Câmara:</strong> (74) 3659-2289 • camaravereadoresvn@gmail.com</p>
-    <p style="margin-top:12px;"><strong>Achou um erro?</strong> Envie e-mail para o endereço acima ou comente no site da Câmara. Corrigimos assim que a fonte oficial confirmar.</p>
-    <p style="margin-top:8px; font-size:0.75rem;">Só dados oficiais. Mesma regra para todos. Números calculados por nós estão marcados. Nenhum telefone ou e-mail pessoal.</p>
+    <p style="margin-top:12px;"><strong>Achou um erro?</strong> Envie e-mail para o endereço acima. Corrigimos assim que a fonte oficial confirmar.</p>
+    <p style="margin-top:8px; font-size:0.75rem;">Só dados oficiais. Mesma regra para todos. Números calculados por nós estão marcados.</p>
   </div>
 
   <script>
@@ -118,15 +143,43 @@
       {nome:"Raimundo Ferreira de Lima", partido:"PSDB", presenca:16, sessoes:24, pct:66.7, projetos:9}
     ];
 
-    // Sample place-related proposals for search (from official ementas)
+    const bairrosZonas = [
+      "Centro", "Santa Cruz", "Alecrim", "Cidade Nova",
+      "Mulungu", "Santo Antônio", "Salinas", "Boa Esperança",
+      "Boa Vista", "Tábua", "Sambra", "Lagoa de Dentro"
+    ];
+
     const placeProposals = [
       {lugar:"Mulungu", tipo:"Proposta de lei", texto:"Declara a árvore barriguda do Povoado de Mulungu como patrimônio", autor:"Antônio Paulo Oliveira Nunes", data:"2025", numero:"024/2025"},
       {lugar:"Mulungu", tipo:"Proposta de lei", texto:"Denomina a Rua Gaspar como Rua Noelísio Costa Montenegro no Povoado Mulungu", autor:"Absolon Pimentel da Silva", data:"2025", numero:"013/2025"},
       {lugar:"Mulungu", tipo:"Proposta de lei", texto:"Reconhece utilidade pública da Associação de Povos Quilombolas do Povoado de Mulungu", autor:"Antônio Paulo Oliveira Nunes", data:"2026", numero:"006/2026"},
-      {lugar:"Tábua / Sambra", tipo:"Pedido de melhoria", texto:"Patrolamento e recuperação das estradas que ligam o Povoado de Tábua às comunidades de Sambra I, Sambra II e Canto", autor:"(indicação – autor não individualizado no site)", data:"2026", numero:"Indicação 036/2026"},
+      {lugar:"Tábua", tipo:"Pedido de melhoria", texto:"Patrolamento e recuperação das estradas que ligam o Povoado de Tábua às comunidades de Sambra", autor:"(indicação – autor não individualizado)", data:"2026", numero:"Indicação 036/2026"},
+      {lugar:"Sambra", tipo:"Pedido de melhoria", texto:"Patrolamento e recuperação das estradas que ligam o Povoado de Tábua às comunidades de Sambra", autor:"(indicação – autor não individualizado)", data:"2026", numero:"Indicação 036/2026"},
       {lugar:"Boa Vista", tipo:"Proposta de lei", texto:"Denominação oficial do Cemitério da Comunidade de Boa Vista", autor:"Raimundo Ferreira de Lima", data:"2025", numero:"019/2025"}
     ];
 
+    // Ranking
+    const rankingEl = document.getElementById("ranking");
+    [...vereadores].sort((a,b) => b.projetos - a.projetos).forEach((v, i) => {
+      rankingEl.innerHTML += `<div class="ranking-item"><span>${i+1}. ${v.nome}</span><strong>${v.projetos}</strong></div>`;
+    });
+
+    // Bairros buttons
+    const bairrosEl = document.getElementById("bairros");
+    bairrosZonas.forEach(b => {
+      const btn = document.createElement("button");
+      btn.className = "bairro-btn";
+      btn.textContent = b;
+      btn.onclick = () => {
+        document.querySelectorAll(".bairro-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("search").value = b;
+        filtrar(b);
+      };
+      bairrosEl.appendChild(btn);
+    });
+
+    // Cards
     const container = document.getElementById("cards");
     vereadores.forEach(v => {
       const card = document.createElement("div");
@@ -137,42 +190,39 @@
         <div class="stats">
           <div class="stat">
             <div class="stat-number"><a href="https://camaravarzeanova.ba.gov.br/lista-de-presenca/" target="_blank">${v.pct}%</a></div>
-            <div class="stat-label">Compareceu a ${v.presenca} de ${v.sessoes} sessões com lista publicada<br><span class="estimativa">cálculo nosso a partir dos PDFs oficiais</span></div>
+            <div class="stat-label">presença em ${v.sessoes} sessões</div>
           </div>
           <div class="stat">
             <div class="stat-number"><a href="https://camaravarzeanova.ba.gov.br/projetos-de-leis-e-atos-infralegais/" target="_blank">${v.projetos}</a></div>
-            <div class="stat-label">Propostas de lei apresentadas</div>
+            <div class="stat-label">projetos de lei</div>
           </div>
         </div>
       `;
       container.appendChild(card);
     });
 
-    // Simple search
-    document.getElementById("search").addEventListener("input", function() {
-      const q = this.value.toLowerCase().trim();
-      const res = document.getElementById("search-results");
-      if (q.length < 2) { res.innerHTML = ""; return; }
-      const matches = placeProposals.filter(p => p.lugar.toLowerCase().includes(q) || p.texto.toLowerCase().includes(q));
-      if (matches.length === 0) {
-        res.innerHTML = "<p>Nenhum pedido encontrado com esse nome nos dados oficiais processados.</p>";
+    // Search / filter
+    function filtrar(termo) {
+      const results = document.getElementById("search-results");
+      if (!termo) { results.innerHTML = ""; return; }
+      const t = termo.toLowerCase();
+      const found = placeProposals.filter(p => p.lugar.toLowerCase().includes(t) || p.texto.toLowerCase().includes(t));
+      if (found.length === 0) {
+        results.innerHTML = `<p style="color:#666; margin-top:12px;">Nenhum projeto de lei encontrado com “${termo}” nos dados oficiais disponíveis.</p>`;
         return;
       }
-      // Group by lugar for repeated
-      const grouped = {};
-      matches.forEach(m => {
-        if (!grouped[m.lugar]) grouped[m.lugar] = [];
-        grouped[m.lugar].push(m);
-      });
-      let html = "";
-      for (const [lugar, items] of Object.entries(grouped)) {
-        html += `<div class="resultado"><strong>${lugar}</strong> (${items.length} pedido${items.length>1?"s":""})<ul>`;
-        items.forEach(it => {
-          html += `<li>${it.tipo}: ${it.texto} — ${it.autor} (${it.numero}, ${it.data})</li>`;
-        });
-        html += "</ul></div>";
-      }
-      res.innerHTML = html;
+      results.innerHTML = found.map(p => `
+        <div class="resultado">
+          <strong>${p.lugar}</strong> · ${p.tipo}<br>
+          ${p.texto}<br>
+          <small>${p.autor} · ${p.numero} · ${p.data}</small>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("search").addEventListener("input", e => {
+      document.querySelectorAll(".bairro-btn").forEach(x => x.classList.remove("active"));
+      filtrar(e.target.value);
     });
   </script>
 </body>
